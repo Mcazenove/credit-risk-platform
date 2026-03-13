@@ -1,0 +1,11 @@
+*.class
+*.jar
+target/
+__pycache__/
+*.pyc
+.idea/
+*.iml
+.vscode/
+.DS_Store
+mock-data/mock_data.sql
+*.log

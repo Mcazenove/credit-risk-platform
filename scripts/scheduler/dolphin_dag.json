@@ -1,0 +1,13 @@
+{
+  "name": "credit_dw_daily_etl",
+  "description": "T+1 daily ETL pipeline",
+  "schedule": "0 2 * * *",
+  "tasks": [
+    {"id": "t1", "name": "MySQL->ODS sync", "type": "SHELL", "script": "scripts/sync/data_sync.sh ${dt}", "deps": []},
+    {"id": "t2", "name": "DWD ETL", "type": "SQL", "script": "sql/dwd/etl_dwd.sql", "deps": ["t1"]},
+    {"id": "t3", "name": "DWS ETL", "type": "SQL", "script": "sql/dws/etl_dws.sql", "deps": ["t2"]},
+    {"id": "t4", "name": "ADS ETL", "type": "SQL", "script": "sql/ads/etl_ads.sql", "deps": ["t3"]},
+    {"id": "t5", "name": "Data quality check", "type": "SHELL", "script": "scripts/quality/data_quality_check.sh ${dt}", "deps": ["t4"]}
+  ],
+  "dag_flow": "t1 -> t2 -> t3 -> t4 -> t5"
+}
